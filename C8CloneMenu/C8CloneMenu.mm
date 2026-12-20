@@ -230,7 +230,7 @@ static void RestoreOriginalPatches(void) {
     UIView *v = pan.view;
     CGPoint delta = [pan translationInView:v.superview];
     v.center = CGPointMake(v.center.x + delta.x, v.center.y + delta.y);
-    [pan setTranslation:CGPointZero inView:v.superview];
+    [pan setTranslation:CGPointMake(0, 0) inView:v.superview];
 }
 
 - (void)toggleMenu {
