@@ -5,6 +5,7 @@
 
 #import <UIKit/UIKit.h>
 #import <Foundation/Foundation.h>
+#import <objc/runtime.h>
 #import <dispatch/dispatch.h>
 
 // Mint-green accent (#5CD68D) and dark translucent surfaces matching c8
@@ -715,8 +716,6 @@ static void RestoreOriginalPatches(void) {
 // ============================================================================
 // Constructor Entry
 // ============================================================================
-#import <objc/runtime.h>
-
 __attribute__((constructor))
 static void C8CloneMenuEntry(void) {
     DeployBundledPatchesIfNeeded(NO);
