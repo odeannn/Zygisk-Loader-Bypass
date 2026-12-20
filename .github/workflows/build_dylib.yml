@@ -1,0 +1,30 @@
+name: Build C8CloneMenu Dylib (iOS arm64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile C8CloneMenu.dylib (iphoneos arm64)
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          SRC="C8CloneMenu.mm"
+          [ -f "C8CloneMenu/C8CloneMenu.mm" ] && SRC="C8CloneMenu/C8CloneMenu.mm"
+          clang++ -dynamiclib -arch arm64 -isysroot "$SDK" \
+            -miphoneos-version-min=15.0 -fobjc-arc \
+            -install_name @executable_path/Frameworks/C8CloneMenu.dylib \
+            -framework Foundation -framework UIKit \
+            "$SRC" -o C8CloneMenu.dylib
+          ldid -S C8CloneMenu.dylib || true
+
+      - name: Upload C8CloneMenu.dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: C8CloneMenu-dylib
+          path: C8CloneMenu.dylib
