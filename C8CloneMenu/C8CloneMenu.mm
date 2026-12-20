@@ -163,6 +163,18 @@ static void RestoreOriginalPatches(void) {
 @property (nonatomic, strong) UIButton *scopeSelfBtn;
 @property (nonatomic, assign) NSInteger activeTab;
 @property (nonatomic, strong) NSMutableArray<UIButton *> *tabButtons;
++ (instancetype)shared;
+- (void)install;
+- (void)toggleMenu;
+- (void)buildModal;
+- (void)refreshScopeButtons;
+- (void)switchToTab:(NSInteger)tab;
+- (void)addSectionHeader:(NSString *)title;
+- (void)addSwitchRow:(NSString *)title key:(NSString *)key;
+- (void)addSegmentRow:(NSString *)title key:(NSString *)key titles:(NSArray<NSString *> *)titles;
+- (void)addSliderRow:(NSString *)title key:(NSString *)key min:(float)min max:(float)max def:(float)defVal;
+- (void)addInfoRow:(NSString *)text;
+- (void)addActionRow:(NSString *)title color:(UIColor *)color action:(void (^)(void))block;
 @end
 
 @implementation C8MenuController
