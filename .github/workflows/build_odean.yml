@@ -1,0 +1,38 @@
+name: Build ODEAN IPA (iOS Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project & Build Unsigned IPA
+        run: |
+          DIR="."
+          [ -f "ODEAN/project.yml" ] && DIR="ODEAN"
+          cd "$DIR"
+          xcodegen generate
+          xcodebuild -project ODEAN.xcodeproj -scheme ODEAN \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ODEAN.app Payload/
+          zip -qry ODEAN-1.0-unsigned.ipa Payload
+
+      - name: Upload ODEAN IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ODEAN-ipa
+          path: |
+            ODEAN-1.0-unsigned.ipa
+            ODEAN/ODEAN-1.0-unsigned.ipa
